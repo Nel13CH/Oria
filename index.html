@@ -3,80 +3,198 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Oria prépare des ajustements concrets quand un imprévu change le planning de ton foyer. Découvre ce projet de fin d’études et son teaser.">
-  <meta name="theme-color" content="#2b1940">
+  <meta name="description" content="Oria, un compagnon vocal pour le foyer qui prépare les ajustements quand les plans changent. Découvrez le projet, le teaser et la maquette.">
+  <meta name="theme-color" content="#251633">
   <link rel="icon" href="assets/branding/logo.png" type="image/png">
   <link rel="stylesheet" href="assets/vitrine.css">
   <title>Oria · Un appui pour le foyer</title>
 </head>
 <body>
+  <a class="skip-link" href="#accueil">Aller au contenu</a>
   <header class="site-header">
-    <a class="brand" href="#accueil"><img src="assets/branding/logo.png" alt="" width="44" height="44">Oria</a>
-    <nav aria-label="Navigation principale">
-      <a href="#scenario">Le scénario</a>
-      <a href="#equipe">Rejoindre Oria</a>
-      <a class="action action-header" href="#teaser">Voir le teaser</a>
-    </nav>
+    <div class="wrap header-inner">
+      <a class="brand" href="#accueil"><img src="assets/branding/logo.png" alt="" width="44" height="44">Oria</a>
+      <nav aria-label="Navigation principale">
+        <a href="#projet">Le projet</a>
+        <a href="#usages">Les usages</a>
+        <a href="#equipe">L’équipe</a>
+      </nav>
+      <a class="action header-action" href="demo/point-du-soir.html?inscription=1">Essayer la maquette</a>
+    </div>
   </header>
+
   <main id="accueil">
-    <section class="intro">
+    <section class="intro" aria-labelledby="intro-title">
       <div class="wrap intro-grid">
         <div class="intro-copy">
-          <p class="eyebrow">Projet de fin d’études</p>
-          <h1>Quand la semaine s’alourdit, Oria prépare la suite.</h1>
-          <p>Oria est un compagnon vocal pour le foyer. Elle repère les périodes chargées, prépare des ajustements de sa propre initiative et te laisse décider.</p>
-          <a class="action light" href="demo/point-du-soir.html?inscription=1">Essayer la maquette</a>
+          <p class="eyebrow">Projet de fin d’études · Epitech</p>
+          <h1 id="intro-title">Quand tout s’accumule, <em>Oria prépare la suite.</em></h1>
+          <p>Un compagnon vocal qui anticipe les périodes chargées, prépare un plan quand quelque chose change et laisse le foyer décider.</p>
+          <div class="actions">
+            <a class="action action-light" href="demo/point-du-soir.html?inscription=1">Essayer la maquette</a>
+            <a class="action action-outline" href="#teaser">Voir le teaser</a>
+          </div>
         </div>
-        <img class="avatar" src="assets/branding/logo.png" alt="L’avatar souriant d’Oria" width="480" height="480">
+        <figure class="hero-visual">
+          <img class="avatar" src="assets/branding/logo.png" alt="L’avatar souriant d’Oria" width="512" height="512">
+          <figcaption class="hero-message">
+            <span>Exemple · Point du soir</span>
+            <strong>Mercredi s’annonce chargé.</strong>
+            <span>Et si on préparait le sac mardi et décalait les courses à jeudi ?</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
-    <section class="wrap story" id="terrain">
-      <div class="story-heading">
-        <h2>Un imprévu suffit à refaire une journée.</h2>
-        <p>Un parent nous a raconté les appels et la réunion qu’il a dû déplacer après un appel de l’école. Sur les neuf personnes qui ont répondu à notre questionnaire, six préféraient faire le point le soir. On commence donc par les parents d’enfants scolarisés qui portent l’essentiel de l’organisation du foyer.</p>
+
+    <section class="wrap section terrain" id="projet" aria-labelledby="terrain-title">
+      <div class="split-heading">
+        <div>
+          <p class="eyebrow">Le problème observé</p>
+          <h2 id="terrain-title">Un imprévu suffit à refaire une journée.</h2>
+        </div>
+        <p>Un parent nous a raconté les appels et la réunion qu’il a dû déplacer après un appel de l’école. Quand les informations sont dispersées entre l’agenda, les listes et les messages, quelqu’un doit les relier et prévenir tout le monde.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>9</dt><dd>réponses à notre questionnaire</dd></div>
+        <div><dt>6 sur 9</dt><dd>préféraient faire le point le soir</dd></div>
+        <div><dt>5 sur 9</dt><dd>avaient organisé des rendez-vous, des papiers ou des démarches dans la semaine</dd></div>
+      </dl>
+      <p class="footnote">Questionnaire diffusé auprès de nos contacts, décembre 2026. Ces réponses orientent le premier test avec les familles.</p>
+    </section>
+
+    <section class="section scenario" id="scenario" aria-labelledby="scenario-title">
+      <div class="wrap scenario-grid">
+        <div class="scenario-copy">
+          <p class="eyebrow">Le premier parcours</p>
+          <h2 id="scenario-title">Du message de l’école au plan du lendemain.</h2>
+          <p>Il faut du papier cartonné et des feutres pour demain. Les repas, les courses et une démarche sont déjà prévus.</p>
+          <ul class="steps">
+            <li><strong>Repérer l’échéance.</strong> Le parent a transmis le message. Oria retrouve ce qu’il faut apporter et garde la source visible.</li>
+            <li><strong>Préparer le plan.</strong> Au point du soir, Oria propose à voix haute d’ajouter le matériel aux courses et de reporter la démarche.</li>
+            <li><strong>Laisser le foyer décider.</strong> Le parent peut accepter un changement, les deux ou modifier la proposition.</li>
+          </ul>
+          <a class="action" href="demo/point-du-soir.html?inscription=1">Commencer par l’inscription</a>
+        </div>
+        <figure class="scenario-visual">
+          <img src="assets/showcase/point-du-soir.webp" alt="Écran fictif du point du soir d’Oria avec la proposition et le message de l’école" width="390" height="780" loading="lazy">
+          <figcaption>Maquette du point du soir</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="wrap story scenario" id="scenario">
-      <div class="story-heading">
-        <h2>Le point du soir après un message de l’école.</h2>
-        <p>Le parent a transmis un message de l’école. Il faut du papier cartonné et des feutres pour demain, alors que le dîner, les courses et une démarche sont déjà prévus.</p>
+
+    <section class="wrap section" id="usages" aria-labelledby="usages-title">
+      <div class="split-heading">
+        <div>
+          <p class="eyebrow">La suite du projet</p>
+          <h2 id="usages-title">Oria suit les moments de vie du foyer.</h2>
+        </div>
+        <p>On commence avec les parents d’enfants scolarisés, seuls ou en couple. Le même appui pourra servir aux personnes sans enfant et aux foyers où les priorités changent en cours de route.</p>
       </div>
-      <div class="story-steps">
-        <article><span>Le message</span><h3>Comprendre l’imprévu</h3><p>Le point du soir reprend l’échéance et garde le message de l’école à portée de main.</p></article>
-        <article><span>La proposition</span><h3>Préparer le plan</h3><p>Oria propose d’ajouter le matériel aux courses et de reporter la démarche.</p></article>
-        <article><span>Ton choix</span><h3>Garder la main</h3><p>Tu peux accepter les deux changements ou choisir lequel appliquer au foyer.</p></article>
+      <div class="use-grid">
+        <article class="use-card use-organization">
+          <p class="eyebrow">Organisation et courses</p>
+          <h3>Voir venir les semaines orageuses.</h3>
+          <p>Oria pourra repérer un chevauchement entre un rendez-vous et la sortie d’école. Elle pourra aussi préparer les courses à partir des repas choisis, des portions et de ce qu’il reste à la maison.</p>
+        </article>
+        <article class="use-card use-relay">
+          <p class="eyebrow">Fatigue et passage de relais</p>
+          <h3>Demander un coup de main précis.</h3>
+          <p>En cas de fatigue ou de règles douloureuses signalées, Oria pourra préparer un message pour demander à un proche de prendre le dîner ou une autre tâche. La personne choisit ce qu’elle partage.</p>
+        </article>
+        <article class="use-card use-birth">
+          <p class="eyebrow">Parcours Naissance</p>
+          <h3>De la grossesse aux premiers mois du bébé.</h3>
+          <p>Répartir les préparatifs en couple, demander du soutien quand on est en solo et organiser les visites après la naissance. Une aide à la recherche de professionnels via Doctolib reste à étudier.</p>
+        </article>
+        <article class="use-card use-break">
+          <img class="break-avatar" src="assets/showcase/oria-bulle.webp" alt="" width="480" height="480" loading="lazy">
+          <p class="eyebrow">Mode Bulle</p>
+          <h3>Se dégager un moment pour souffler.</h3>
+          <p>L’avatar vert guide une respiration ou un exercice de détente à voix haute. Le foyer choisit un paysage, le son et la durée de la pause.</p>
+        </article>
+      </div>
+      <article class="learning">
+        <div class="learning-copy">
+          <p class="eyebrow">Devoirs et activités en famille</p>
+          <h3>Un indice à voix haute, puis une activité à partager.</h3>
+          <p>Avec l’accord d’un parent, Oria pourrait guider un enfant qui bloque sur un exercice. L’équipe prévoit aussi de tester un support qui donne l’impression que l’avatar flotte au-dessus du téléphone.</p>
+          <p>Sur une télévision compatible, Oria pourrait proposer un quiz sur les planètes et arrêter sa diffusion à l’heure fixée par le parent.</p>
+        </div>
+        <figure>
+          <img src="assets/showcase/devoirs.webp" alt="Une enfant fait ses devoirs à côté d’un téléphone pendant que son parent prépare le dîner" width="800" height="600" loading="lazy">
+          <img src="assets/showcase/tele.webp" alt="Un parent et une enfant regardent une illustration des planètes sur une télévision" width="800" height="600" loading="lazy">
+          <figcaption>Deux usages envisagés pour les familles</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="section benchmark" aria-labelledby="benchmark-title">
+      <div class="wrap">
+        <div class="split-heading">
+          <div>
+            <p class="eyebrow">Les alternatives</p>
+            <h2 id="benchmark-title">Ce que le foyer utilise déjà.</h2>
+          </div>
+          <p>Notre comparaison portera sur un trajet précis. Combien d’étapes faut-il pour passer d’un message de l’école à un plan expliqué et validé par le foyer ?</p>
+        </div>
+        <div class="alternatives">
+          <article><h3>Agenda et messagerie</h3><p>Les proches connaissent déjà ces outils. Quand une échéance change, le parent recoupe les informations et reporte ses décisions.</p></article>
+          <article><h3>FamilyWall</h3><p>Les listes et le calendrier sont partagés. Un assistant connecté peut agir sur ces éléments à la demande du foyer.</p></article>
+          <article><h3>Alexa+</h3><p>Les routines et rappels vocaux sont pratiques dans les foyers déjà équipés.</p></article>
+        </div>
       </div>
     </section>
-    <section class="wrap beyond">
-      <div class="beyond-copy">
-        <h2>Ce qu’Oria pourra préparer.</h2>
-        <p>Une semaine chargée à anticiper, un relais à demander à un proche et des préparatifs à répartir avant l’arrivée d’un bébé.</p>
-        <p>La vision inclut aussi le Mode Bulle, l’aide aux devoirs, un avatar en projection et des activités sur une télévision compatible. Ces usages seront testés séparément.</p>
+
+    <section class="wrap section validation" aria-labelledby="validation-title">
+      <div>
+        <p class="eyebrow">Ce qu’on veut prouver</p>
+        <h2 id="validation-title">Une réorganisation plus simple à vérifier.</h2>
+        <p>Les parents traiteront le même imprévu avec leurs outils habituels et avec la maquette. L’équipe relèvera le temps, les ressaisies et les oublis, avec chaque changement soumis à l’accord du foyer.</p>
+        <details>
+          <summary>Comment le service pourrait être financé</summary>
+          <p>L’étude de faisabilité estime un coût de 185 à 470 € par mois pour un pilote de 100 foyers actifs. L’équipe envisage de tester un abonnement foyer autour de 6 € TTC. Ces montants restent des hypothèses.</p>
+        </details>
       </div>
-      <img src="assets/branding/banner.png" alt="Oria, un appui pour le foyer" width="1600" height="600" loading="lazy">
+      <div class="test-goal">
+        <strong>30 %</strong>
+        <p>de réduction du temps médian de réorganisation. C’est l’objectif du premier test.</p>
+      </div>
     </section>
-    <section class="wrap film" id="teaser">
-      <h2>Oria en 1 min 59</h2>
-      <video controls playsinline preload="metadata" poster="assets/branding/banner.png">
-        <source src="assets/teaser.mp4" type="video/mp4">
-      </video>
-      <p><a href="assets/teaser.mp4">Télécharger le teaser</a></p>
+
+    <section class="section film" id="teaser" aria-labelledby="teaser-title">
+      <div class="wrap film-grid">
+        <div>
+          <p class="eyebrow">Le teaser</p>
+          <h2 id="teaser-title">Oria en 1 min 59.</h2>
+          <p>Du point du soir au parcours Naissance, découvre comment Oria pourrait accompagner le foyer.</p>
+          <a class="text-link" href="assets/teaser.mp4">Télécharger le teaser</a>
+        </div>
+        <video controls playsinline preload="metadata" poster="assets/branding/banner.png" width="1280" height="720" aria-label="Teaser du projet Oria">
+          <source src="assets/teaser.mp4" type="video/mp4">
+        </video>
+      </div>
     </section>
-    <section class="wrap recruitment" id="equipe">
-      <div class="story-heading">
-        <h2>Rejoindre l’équipe Oria</h2>
-        <p>On cherche une équipe d’environ sept personnes pour tester le point du soir avec des foyers, puis construire le premier parcours et mesurer le temps gagné.</p>
+
+    <section class="wrap section recruitment" id="equipe" aria-labelledby="recruitment-title">
+      <div class="split-heading">
+        <div>
+          <p class="eyebrow">Mercato Epitech</p>
+          <h2 id="recruitment-title">Rejoindre l’équipe Oria.</h2>
+        </div>
+        <p>On cherche une équipe d’environ sept personnes pour tester le premier parcours avec des foyers, le construire et mesurer le temps gagné.</p>
       </div>
       <ul class="roles">
-        <li><strong>Produit et recherche</strong> · rencontrer les foyers et choisir les usages à tester.</li>
-        <li><strong>Design et accessibilité</strong> · rendre les décisions faciles à comprendre et à corriger.</li>
-        <li><strong>Mobile et voix</strong> · donner vie au point du soir et aux activités guidées.</li>
-        <li><strong>Données et intégrations</strong> · relier les informations du foyer et gérer les droits d’accès.</li>
-        <li><strong>Anticipation et qualité</strong> · tester la justesse des propositions et mesurer leur effet.</li>
+        <li><strong>Produit et recherche</strong><span>Rencontrer les foyers et choisir les usages à tester.</span></li>
+        <li><strong>Design et accessibilité</strong><span>Rendre les décisions faciles à comprendre et à corriger.</span></li>
+        <li><strong>Mobile et voix</strong><span>Développer le point du soir et les activités guidées.</span></li>
+        <li><strong>Données et intégrations</strong><span>Relier les informations du foyer et gérer les droits d’accès.</span></li>
+        <li><strong>Anticipation et qualité</strong><span>Tester la justesse des propositions et mesurer leur effet.</span></li>
       </ul>
       <a class="action" href="https://innovation.epitech.eu/project/1720">Voir Oria sur Epitech Innovation</a>
     </section>
   </main>
-  <footer class="wrap site-footer"><strong>Oria</strong><span>Projet en phase d’idéation · Epitech</span></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><a class="brand" href="#accueil">Oria</a><span>Projet en phase d’idéation · Epitech</span></div>
+  </footer>
 </body>
 </html>
