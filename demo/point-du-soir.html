@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#251638">
+  <title>Oria – Le point du soir</title>
+  <link rel="stylesheet" href="maquette-oria.css">
+  <script src="oria-voix.js" defer></script>
+  <script src="oria-bulle-voix.js" defer></script>
+  <script src="maquette-oria.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m4 0h3m-10 3h3"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 4a4 4 0 0 1 0 8"/><circle cx="9" cy="8" r="4"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 12c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 18c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 12h3m4 0h9M4 18h10m4 0h2"/><circle cx="13" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8Zm-8 12a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm12 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <main class="enrollment" id="enrollment">
+    <div class="enrollment-cover">
+      <span class="enrollment-brand">Oria</span>
+      <div class="enrollment-portrait"><img src="assets/oria-accueil.webp" alt="" width="480" height="480"></div>
+      <p>Un appui pour le quotidien de ton foyer.</p>
+    </div>
+    <div class="enrollment-content">
+      <div class="enrollment-progress" aria-label="Progression de l’inscription">
+        <progress id="enrollmentProgress" value="1" max="4"></progress>
+        <span id="enrollmentStep">1 sur 4</span>
+      </div>
+      <form id="enrollmentForm">
+        <fieldset data-enrollment-stage>
+          <h1 tabindex="-1">Bienvenue chez Oria</h1>
+          <p>Commençons par faire connaissance.</p>
+          <label class="profile-field">Ton prénom <input name="name" autocomplete="given-name" maxlength="35" placeholder="Par exemple, Léa" required></label>
+          <label class="profile-field">Adresse e-mail <span class="optional">Facultatif</span><input name="email" type="email" autocomplete="email" maxlength="100"></label>
+          <p class="form-note">Tes informations restent dans ce navigateur.</p>
+        </fieldset>
+        <fieldset data-enrollment-stage hidden disabled>
+          <h1 tabindex="-1">Parle-moi de ton foyer</h1>
+          <p>Choisis la situation qui te ressemble.</p>
+          <label class="profile-field">Ta situation
+            <select name="household" required>
+              <option value="" selected disabled>Choisir une situation</option>
+              <option value="seul">Je vis seul·e</option><option value="couple">Je vis en couple</option>
+              <option value="parent-solo">Parent solo</option><option value="partage">Colocation ou foyer partagé</option>
+              <option value="autre">Autre foyer</option>
+            </select>
+          </label>
+          <label class="profile-field">Enfants à la maison
+            <select name="children"><option value="0">Aucun</option><option value="1">1 enfant</option><option value="2">2 enfants</option><option value="3">3 enfants</option><option value="4">4 enfants ou plus</option></select>
+          </label>
+          <label class="profile-field">Parcours à explorer <span class="optional">Facultatif</span>
+            <select name="family"><option value="">Aucun pour le moment</option><option value="naissance">Grossesse et naissance</option><option value="bebe">Premiers mois avec bébé</option></select>
+          </label>
+        </fieldset>
+        <fieldset data-enrollment-stage hidden disabled>
+          <h1 tabindex="-1">Quand fait-on le point ?</h1>
+          <p>Oria te prépare un résumé et te propose les changements à valider.</p>
+          <label class="profile-field">Moment de ton point quotidien
+            <select name="mode">
+              <option value="soir">Le soir</option><option value="matin">Le matin</option>
+              <option value="les-deux">Matin et soir</option><option value="ouverture">À l’ouverture de l’application</option>
+            </select>
+          </label>
+          <div class="time-fields">
+            <label data-time="morning" hidden>Heure du matin <input type="time" name="morning" value="07:30" required disabled></label>
+            <label data-time="evening">Heure du soir <input type="time" name="evening" value="20:00" required></label>
+          </div>
+        </fieldset>
+        <fieldset data-enrollment-stage hidden disabled>
+          <h1 tabindex="-1">Tout est prêt</h1>
+          <p>Vérifie tes choix avant d’entrer dans Oria.</p>
+          <dl class="enrollment-summary" id="enrollmentSummary"></dl>
+        </fieldset>
+        <div class="enrollment-actions">
+          <button type="button" class="button secondary" id="enrollmentBack" hidden>Retour</button>
+          <button type="submit" class="button primary"><span id="enrollmentContinue">Continuer</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <button type="button" class="text-button enrollment-skip" id="enrollmentSkip">Voir la démo sans inscription</button>
+      </form>
+      <button type="button" class="text-button enrollment-preview" data-open-phone-preview aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#i-phone"/></svg>Aperçu mobile
+      </button>
+    </div>
+  </main>
+
+  <div class="workspace" id="appWorkspace" hidden>
+    <aside class="sidebar">
+      <button class="brand" type="button" data-route="aujourdhui" aria-label="Oria, accueil">
+        <span class="brand-face"><img src="assets/oria-accueil.webp" width="480" height="480" alt=""></span>
+        <span>Oria</span>
+      </button>
+      <nav class="navigation" aria-label="Navigation principale">
+        <button type="button" data-route="aujourdhui" aria-current="page"><svg aria-hidden="true"><use href="#i-home"/></svg><span class="desktop-tab-label">Aujourd’hui</span><span class="mobile-tab-label">Accueil</span></button>
+        <button type="button" data-route="planning"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Planning</button>
+        <button type="button" data-route="foyer"><svg aria-hidden="true"><use href="#i-users"/></svg>Foyer</button>
+        <button type="button" data-route="bulle"><svg aria-hidden="true"><use href="#i-waves"/></svg>Mode Bulle</button>
+        <button type="button" class="mobile-notifications" id="openMobileNotice" aria-label="Notifications, 1 nouveau point" aria-expanded="false" aria-controls="notice">
+          <svg aria-hidden="true"><use href="#i-bell"/></svg><span>Notifications</span>
+          <span class="unread-dot" data-notice-dot aria-hidden="true"></span>
+        </button>
+        <button type="button" data-route="preferences"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Préférences</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="prototype-mark"></span>
+        <span>Maquette d’Oria</span>
+        <button type="button" class="demo-link" data-restart-demo>Rejouer le parcours</button>
+      </div>
+    </aside>
+
+    <div class="work-area">
+      <header class="topbar">
+        <strong id="currentPage">Aujourd’hui</strong>
+        <div class="top-right">
+          <span class="top-date" id="topDate">Mardi 8 décembre</span>
+          <button type="button" id="openPhonePreview" class="button secondary desktop-preview" data-open-phone-preview aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#i-phone"/></svg>Aperçu mobile
+          </button>
+          <button type="button" id="openNotice" class="icon-button" aria-label="Notifications" aria-expanded="false" aria-controls="notice">
+            <svg aria-hidden="true"><use href="#i-bell"/></svg><span class="unread-dot" data-notice-dot aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="notice" id="notice" hidden>
+          <div class="notice-symbol"><svg aria-hidden="true"><use href="#i-bell"/></svg></div>
+          <div><strong>Ton point est prêt</strong><p id="noticeText">Oria a préparé un ajustement pour demain.</p></div>
+          <button class="button secondary" type="button" id="readNotice">Voir le point</button>
+          <button class="icon-button mobile-notice-close" type="button" id="closeMobileNotice" aria-label="Fermer la notification">
+            <svg aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+
+        <section class="view" data-view="aujourdhui" aria-labelledby="todayTitle">
+          <article class="hero">
+            <span class="mobile-hero-brand">Oria</span>
+            <div class="hero-copy">
+              <p class="hero-time"><span aria-hidden="true"></span><span id="digestTime">Point du soir · 20 h 00</span></p>
+              <h1 id="todayTitle" tabindex="-1">Ton point du soir</h1>
+              <p id="digestLead">Bonsoir ! L’école demande du papier cartonné et des feutres pour demain. Je te propose de les ajouter à ta liste et de décaler le dossier.</p>
+              <div class="hero-actions">
+                <button class="button hero-primary" id="reviewPlan" type="button"><span id="reviewLabel">Voir le plan</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button class="button hero-secondary" id="listen" type="button" aria-pressed="false">
+                  <svg aria-hidden="true"><use href="#i-sound"/></svg><span id="listenLabel">Écouter Oria</span>
+                </button>
+                <button class="button hero-secondary" id="switchDigest" type="button" hidden>Simuler le lendemain matin</button>
+              </div>
+              <p class="voice-status" id="voiceStatus" role="status" hidden></p>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-orbit orbit-outer"></div><div class="hero-orbit orbit-inner"></div>
+              <div class="hero-avatar avatar-portrait">
+                <img id="heroAvatar" src="assets/oria-accueil.webp" width="480" height="480" alt="">
+                <span class="avatar-eye eye-left"></span>
+                <span class="avatar-eye eye-right"></span>
+                <span class="mouth-background"></span>
+                <span class="avatar-mouth" id="heroMouth" data-shape="closed"></span>
+              </div>
+              <div class="voice-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <div class="dashboard-grid">
+            <section id="proposal" class="panel proposal" aria-labelledby="proposalTitle">
+              <div class="panel-heading">
+                <div class="panel-icon lilac"><svg aria-hidden="true"><use href="#i-spark"/></svg></div>
+                <div><h2 id="proposalTitle">Ce qu’Oria a préparé</h2><p id="planStatus" role="status">2 propositions à vérifier</p></div>
+              </div>
+
+              <div class="proposal-row" id="shoppingProposal">
+                <div class="row-icon lilac"><svg aria-hidden="true"><use href="#i-bag"/></svg></div>
+                <div><strong>Compléter les courses</strong><p>Papier cartonné et feutres pour l’école.</p></div>
+                <span class="status-chip" id="shoppingStatus">Proposé</span>
+              </div>
+              <div class="proposal-row" id="timingProposal">
+                <div class="row-icon peach"><svg aria-hidden="true"><use href="#i-calendar"/></svg></div>
+                <div><strong>Décaler le dossier administratif</strong><p>Demain à 18 h, pour te laisser du temps ce soir.</p></div>
+                <span class="status-chip" id="taskStatus">Proposé</span>
+              </div>
+              <details class="source">
+                <summary><svg aria-hidden="true"><use href="#i-mail"/></svg>Voir le message de l’école<svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                <blockquote>Pour mercredi matin, merci de prévoir du papier cartonné et des feutres pour l’atelier.</blockquote>
+              </details>
+
+              <div class="actions" id="planActions">
+                <button class="button primary" id="applyPlan" type="button">Accepter le plan</button>
+                <button class="button secondary" id="editPlan" type="button">Modifier</button>
+              </div>
+              <form class="adjust-form" id="adjustPlan" hidden>
+                <label class="check"><input type="checkbox" name="addItems" checked>Ajouter le matériel aux courses</label>
+                <label class="check"><input type="checkbox" name="delayTask" checked>Reporter le dossier à demain</label>
+                <div class="actions">
+                  <button class="button primary" type="submit">Valider mon choix</button>
+                  <button class="button secondary" type="button" id="cancelEdit">Annuler</button>
+                </div>
+              </form>
+              <div class="actions" id="reviewActions" hidden>
+                <button class="button secondary" type="button" data-route="planning">Voir le planning <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button class="button secondary" type="button" id="planShoppingLink" data-route="courses" data-focus="shoppingTitle" hidden>Voir la liste de courses</button>
+                <button class="button quiet" type="button" id="adjustAgain">Ajuster le plan</button>
+              </div>
+            </section>
+
+            <section id="morningPriorities" class="panel" aria-labelledby="morningTitle" hidden>
+              <div class="panel-heading">
+                <div class="panel-icon lilac"><svg aria-hidden="true"><use href="#i-spark"/></svg></div>
+                <div><h2 id="morningTitle">Tes priorités du matin</h2><p>Avant de partir</p></div>
+              </div>
+              <div class="proposal-row">
+                <div class="row-icon lilac"><svg aria-hidden="true"><use href="#i-bag"/></svg></div>
+                <div><strong>Penser au matériel pour l’école</strong><p id="morningSchool">Papier cartonné et feutres à préparer.</p></div>
+              </div>
+              <div class="proposal-row">
+                <div class="row-icon peach"><svg aria-hidden="true"><use href="#i-calendar"/></svg></div>
+                <div><strong>Préparer le rendez-vous de 10 h 30</strong><p id="morningAppointment">Pense au carnet et à tes questions.</p></div>
+              </div>
+              <button class="text-button" type="button" data-route="foyer">Préparer le rendez-vous <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </section>
+
+            <section class="panel upcoming" aria-labelledby="agendaTitle">
+              <div class="panel-heading">
+                <div class="panel-icon peach"><svg aria-hidden="true"><use href="#i-clock"/></svg></div>
+                <div><h2 id="agendaTitle">À ton agenda</h2><p id="agendaPeriod">Ce soir et demain</p></div>
+              </div>
+              <ol class="timeline" id="todayTimeline"></ol>
+              <button class="text-button" type="button" data-route="planning">Ouvrir le planning <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view="planning" aria-labelledby="planningTitle" hidden>
+          <header class="page-heading"><h1 id="planningTitle">Planning</h1><p>Les changements que tu as validés apparaissent ici.</p></header>
+          <div class="card-grid">
+            <section class="panel" id="tonightPanel"><div class="panel-heading"><div class="panel-icon lilac"><svg aria-hidden="true"><use href="#i-calendar"/></svg></div><div><h2>Ce soir</h2><p>Mardi 8 décembre</p></div></div><ol class="timeline" id="tonightSchedule"></ol></section>
+            <section class="panel"><div class="panel-heading"><div class="panel-icon peach"><svg aria-hidden="true"><use href="#i-calendar"/></svg></div><div><h2 id="nextDayTitle">Demain</h2><p>Mercredi 9 décembre</p></div></div><ol class="timeline" id="tomorrowSchedule"></ol></section>
+          </div>
+        </section>
+
+        <section class="view" data-view="courses" aria-labelledby="shoppingTitle" hidden>
+          <header class="page-heading">
+            <button type="button" class="text-button return-link" data-route="foyer" data-focus="shoppingService"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Retour au foyer</button>
+            <h1 id="shoppingTitle" tabindex="-1">Liste de courses</h1><p>Les articles que tu ajoutes et ceux qu’Oria ajoute après ta validation.</p>
+          </header>
+          <section class="panel shopping-panel">
+            <div class="panel-heading">
+              <div class="panel-icon lilac"><svg aria-hidden="true"><use href="#i-bag"/></svg></div>
+              <div><h2>À acheter</h2><p id="shoppingCount" role="status"></p></div>
+            </div>
+            <ul id="shoppingList" class="shopping-list"></ul>
+            <form id="addShopping" class="add-form">
+              <label class="visually-hidden" for="newItem">Nouvel article</label>
+              <input id="newItem" name="newItem" placeholder="Ajouter un article…" maxlength="60" required>
+              <button type="submit" class="button primary">Ajouter</button>
+            </form>
+          </section>
+        </section>
+
+        <section class="view" data-view="foyer" aria-labelledby="houseTitle" hidden>
+          <header class="page-heading"><h1 id="houseTitle">Foyer</h1><p id="houseProfile">Les services d’Oria pour ton foyer.</p></header>
+          <div class="household-grid">
+            <details class="panel household-card" open>
+              <summary><span class="panel-icon peach"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><strong>Rendez-vous</strong><svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <p class="fine-label" id="appointmentDate">Demain · 10 h 30</p><h2>Rendez-vous de suivi</h2>
+              <p>Ajouté depuis l’agenda personnel. Le rappel est visible dans le planning.</p>
+              <label class="check"><input type="checkbox" id="appointmentBag">Carnet et questions préparés</label>
+            </details>
+            <button class="panel household-service" id="shoppingService" type="button" data-route="courses" data-focus="shoppingTitle">
+              <span class="panel-icon lilac"><svg aria-hidden="true"><use href="#i-bag"/></svg></span>
+              <span class="service-copy"><strong>Liste de courses</strong><small id="shoppingServiceCount"></small></span>
+              <svg class="service-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <button type="button" class="panel household-service mobile-bubble-service" data-route="bulle" data-focus="bubbleTitle">
+              <span class="panel-icon lilac"><svg aria-hidden="true"><use href="#i-waves"/></svg></span>
+              <span class="service-copy"><strong>Mode Bulle</strong><small>Respiration guidée</small></span>
+              <svg class="service-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <details class="panel household-card" id="birthJourney">
+              <summary><span class="panel-icon lilac"><svg aria-hidden="true"><use href="#i-users"/></svg></span><strong>Parcours Naissance</strong><svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <h2>Préparer le retour</h2><p>Les préparatifs choisis par le foyer.</p>
+              <label class="check"><input type="checkbox">Préparer les affaires pour la maternité</label>
+              <label class="check"><input type="checkbox">Proposer un créneau de repas à un proche</label>
+            </details>
+            <details class="panel household-card" id="babyJourney">
+              <summary><span class="panel-icon peach"><svg aria-hidden="true"><use href="#i-users"/></svg></span><strong>Après la naissance</strong><svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <h2>Un moment avec bébé</h2><p>Oria a repéré un créneau libre mercredi à 16 h 30. Elle te propose de feuilleter un livre d’images ensemble.</p>
+              <label class="check"><input type="checkbox" id="babyActivity">Ajouter ce moment au planning</label>
+            </details>
+            <details class="panel household-card">
+              <summary><span class="panel-icon lilac"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><strong>Révisions</strong><svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <h2>Les tables de multiplication</h2><p>Un exercice choisi par un parent.</p>
+              <form id="revision">
+                <fieldset><legend>Combien font 7 × 8 ?</legend>
+                  <label class="check"><input type="radio" name="answer" value="54" required>54</label>
+                  <label class="check"><input type="radio" name="answer" value="56">56</label>
+                  <label class="check"><input type="radio" name="answer" value="64">64</label>
+                </fieldset>
+                <button type="submit" class="button secondary">Vérifier</button>
+                <p id="revisionResult" role="status" hidden></p>
+              </form>
+            </details>
+          </div>
+        </section>
+
+        <section class="view" data-view="bulle" aria-labelledby="bubbleTitle" hidden>
+          <header class="page-heading"><h1 id="bubbleTitle" tabindex="-1">Mode Bulle</h1></header>
+          <div class="bubble-options" role="group" aria-label="Choisir une pause">
+            <button type="button" class="button secondary" data-bubble-mode="respiration" aria-pressed="true">Respiration</button>
+            <button type="button" class="button secondary" data-bubble-mode="detente" aria-pressed="false">Détente</button>
+            <button type="button" class="button secondary" data-bubble-mode="paysages" aria-pressed="false">Paysages et sons</button>
+          </div>
+          <div class="bubble-options" id="relaxExercises" role="group" aria-label="Exercices de détente" hidden>
+            <button type="button" class="button secondary" data-relax-exercise="detente" aria-pressed="true">Épaules et mâchoire</button>
+            <button type="button" class="button secondary" data-relax-exercise="ancrage" aria-pressed="false">Ancrage assis</button>
+          </div>
+          <article class="bubble" id="bubble">
+            <div class="bubble-copy">
+              <p class="hero-time"><span aria-hidden="true"></span><span id="bubbleCategory">Respiration guidée</span></p>
+              <h2 id="breathPhase">Prends une minute pour souffler.</h2>
+              <p id="breathDetail">Suis le rythme de la bulle et la voix d’Oria, ou respire à ton rythme.</p>
+              <p id="bubbleTime" class="bubble-time" hidden></p>
+              <div class="bubble-actions">
+                <button class="button hero-primary" id="toggleBreathing" type="button">Commencer</button>
+                <button class="button hero-secondary" id="resetBubbleGuide" type="button" hidden>Recommencer</button>
+              </div>
+              <label class="check floating-toggle"><input type="checkbox" id="bubbleVoice" checked>Voix d’Oria</label>
+              <label class="check floating-toggle"><input type="checkbox" id="floatingView">Aperçu de l’effet flottant</label>
+              <p class="voice-status" id="bubbleAudioStatus" role="status" hidden></p>
+            </div>
+            <div class="bubble-visual" aria-hidden="true">
+              <div class="breath-ring"></div><div class="breath-ring second-ring"></div>
+              <div class="bubble-avatar avatar-portrait">
+                <img id="bubbleFace" src="assets/oria-bulle.webp" width="480" height="480" alt="">
+                <span class="avatar-eye eye-left"></span><span class="avatar-eye eye-right"></span>
+                <span class="mouth-background"></span><span class="avatar-mouth" id="bubbleMouth" data-shape="closed"></span>
+              </div>
+            </div>
+          </article>
+          <section class="landscape-panel" id="bubbleLandscapes" aria-label="Paysages et sons" hidden>
+            <figure class="landscape-view">
+              <img id="landscapeImage" src="assets/bulle-lac.webp" alt="Un lac alpin reflète des montagnes et un ciel lavande." width="1400" height="788">
+              <figcaption id="landscapeTitle">Lac au crépuscule</figcaption>
+            </figure>
+            <div class="landscape-controls">
+              <div class="bubble-options" role="group" aria-label="Choisir un paysage">
+                <button type="button" class="button secondary" data-landscape="lac" aria-pressed="true">Lac</button>
+                <button type="button" class="button secondary" data-landscape="mer" aria-pressed="false">Bord de mer</button>
+              </div>
+              <label class="profile-field">Ambiance sonore
+                <select id="ambienceTrack"><option value="piano">Piano du soir</option><option value="vagues">Vagues douces</option><option value="">Silence</option></select>
+              </label>
+              <button type="button" class="button primary" id="toggleAmbience"><svg aria-hidden="true"><use href="#i-sound"/></svg><span id="ambienceButtonLabel">Écouter</span></button>
+              <p class="form-note" id="ambienceStatus" role="status" hidden></p>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view="preferences" aria-labelledby="settingsTitle" hidden>
+          <header class="page-heading"><h1 id="settingsTitle" tabindex="-1">Tes préférences</h1><p>Choisis quand Oria te présente ton point.</p></header>
+          <section class="panel preferences">
+            <div class="panel-heading"><div class="panel-icon lilac"><svg aria-hidden="true"><use href="#i-bell"/></svg></div><div><h2>Le point quotidien</h2><p>Tu peux modifier ces choix à tout moment.</p></div></div>
+            <form id="settingsForm">
+              <fieldset>
+                <legend class="visually-hidden">Choisir quand recevoir le point</legend>
+                <label class="option"><input type="radio" name="mode" value="soir" checked><span><strong>Le soir</strong><small>Je prépare le lendemain.</small></span></label>
+                <label class="option"><input type="radio" name="mode" value="matin"><span><strong>Le matin</strong><small>Je vois la journée qui commence.</small></span></label>
+                <label class="option"><input type="radio" name="mode" value="les-deux"><span><strong>Matin et soir</strong><small>Je fais le point à deux moments.</small></span></label>
+                <label class="option"><input type="radio" name="mode" value="ouverture"><span><strong>À l’ouverture</strong><small>Je retrouve mon point dans Oria.</small></span></label>
+              </fieldset>
+              <div class="time-fields">
+                <label data-time="morning" hidden>Heure du matin <input type="time" name="morning" value="07:30" required disabled></label>
+                <label data-time="evening">Heure du soir <input type="time" name="evening" value="20:00" required></label>
+              </div>
+              <button type="submit" class="button primary">Enregistrer et voir mon point <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+            <button type="button" class="text-button profile-edit" id="editEnrollment">Modifier mon profil et mon foyer</button>
+            <button type="button" class="text-button mobile-replay" data-restart-demo>Rejouer le parcours</button>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="phone-preview" id="phonePreview" aria-labelledby="phonePreviewTitle">
+    <div class="phone-preview-header">
+      <strong id="phonePreviewTitle">Aperçu mobile</strong>
+      <form method="dialog">
+        <button type="submit" class="icon-button" aria-label="Fermer l’aperçu mobile" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </form>
+    </div>
+    <iframe id="phoneFrame" title="Maquette Oria sur téléphone"></iframe>
+  </dialog>
+</body>
+</html>
