@@ -226,3 +226,8 @@ h3 { font-size: clamp(1.48rem, 2.45vw, 2.12rem); }
   .brand { font-size: 1.5rem; }
   .actions .action { flex: 1 1 100%; }
 }
+
+/* Mention maquette sous les boutons */
+.mockup-note { margin-top: 12px; color: #e4cef6; font-size: .86rem; }
+.mockup-note-dark { color: var(--muted); max-width: 46ch; }
+.intro-copy > p.mockup-note { margin-top: 14px; font-size: .86rem; color: #d8c0eb; }
