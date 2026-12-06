@@ -213,3 +213,16 @@ h3 { font-size: clamp(1.48rem, 2.45vw, 2.12rem); }
   html { scroll-behavior: auto; }
   .avatar { animation: none; }
 }
+
+/* Tablette et mobile : l'avatar et la bulle passent sous le texte, sans chevauchement */
+@media (max-width: 800px) {
+  .intro-grid { grid-template-columns: 1fr; row-gap: 28px; padding-block: 46px 38px; }
+  .hero-visual { padding-bottom: 0; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: 14px; align-items: center; justify-items: stretch; max-width: 560px; }
+  .hero-message { position: static; justify-self: stretch; width: 100%; padding: 12px 14px; }
+  .avatar { max-width: 150px; justify-self: center; }
+}
+@media (max-width: 420px) {
+  .header-action { padding-inline: 9px; font-size: .84rem; }
+  .brand { font-size: 1.5rem; }
+  .actions .action { flex: 1 1 100%; }
+}
